@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <script>
+        const order = {
+            customer: { name: 'Mai', city: 'Đà Nẵng' },
+            items: [
+                { name: 'Sổ', price: 30000, quantity: 2 },
+                { name: 'Bút', price: 10000, quantity: 3 }
+            ],
+            discount: 0.1
+        };
+
+        const calculateItemTotal = ({ price, quantity }) => price * quantity;
+
+        const calculateSubtotal = (items) => {
+            return items.reduce(
+                (total, item) => total + calculateItemTotal(item),
+                0
+            );
+        };
+
+        const calculateDiscount = (subtotal, discount) => {
+            return subtotal * discount;
+        };
+
+        const createInvoice = (order) => { const { customer: { name }, items, discount } = order; 
+
+            const subtotal = calculateSubtotal(items);
+            const discountAmount = calculateDiscount(subtotal, discount);
+            const finalTotal = subtotal - discountAmount;
+
+            return { customerName: name, subtotal, discountAmount, finalTotal };
+        };
+
+        console.log(createInvoice(order));
+     </script>
+</body>
+</html>
